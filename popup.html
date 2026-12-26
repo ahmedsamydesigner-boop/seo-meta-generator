@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عنوان ووصف الصفحة — SEO</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">SEO</span>
+        <div>
+          <h1 id="appTitle">عنوان ووصف الصفحة</h1>
+          <p class="sub" id="appSub">عنوان ووصف جاهزين لجوجل</p>
+        </div>
+      </div>
+      <div class="headActions">
+        <button id="settingsBtn" class="ghost pill" type="button" title="Settings">⚙</button>
+        <button id="langBtn" class="ghost pill" type="button">EN</button>
+      </div>
+    </header>
+
+    <section id="settings" class="settings" hidden>
+      <label class="lbl" for="apiKey" id="lblKey">مفتاح Gemini</label>
+      <input id="apiKey" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      <label class="lbl mt" for="model" id="lblModel">الموديل</label>
+      <select id="model"></select>
+      <div class="row end">
+        <button id="saveSettings" class="primary small" type="button" data-i18n="save">حفظ</button>
+        <span id="saveNote" class="note"></span>
+      </div>
+      <p class="hint"><span id="keyHint">مفتاح مجاني من</span> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+    </section>
+
+    <label class="lbl" for="url" id="lblUrl">رابط الصفحة</label>
+    <div class="urlRow">
+      <input id="url" type="text" dir="ltr" spellcheck="false" placeholder="https://example.com/page">
+      <button id="read" class="ghost" type="button" data-i18n="read">اقرأ</button>
+    </div>
+
+    <p id="status" class="status"></p>
+    <p id="error" class="error" hidden></p>
+
+    <section id="current" class="block" hidden>
+      <div class="blockHead">
+        <span class="lbl" id="lblCurrent">الحالة الحالية</span>
+      </div>
+      <div class="kv"><span class="k" id="kTitle">العنوان</span><span class="v" id="curTitle" dir="auto"></span></div>
+      <div class="kv"><span class="k" id="kDesc">الوصف</span><span class="v" id="curDesc" dir="auto"></span></div>
+      <div class="kv"><span class="k" id="kH1">H1</span><span class="v" id="curH1" dir="auto"></span></div>
+      <div class="kv"><span class="k" id="kWords">عدد الكلمات</span><span class="v" id="curWords"></span></div>
+      <ul id="issues" class="issues"></ul>
+    </section>
+
+    <button id="suggest" class="primary wide" type="button" data-i18n="suggest" disabled>اقترح عنوان ووصف</button>
+
+    <section id="results" class="results" hidden>
+      <article class="card" id="cardAr" dir="rtl">
+        <header class="cardHead"><h2>عربي</h2><button class="ghost small copyAll" data-lang="ar" type="button">نسخ</button></header>
+        <div class="field">
+          <div class="fieldHead"><span class="lbl">العنوان</span><span class="count" id="arTitleCount"></span></div>
+          <p class="value" id="arTitle" dir="auto"></p>
+        </div>
+        <div class="field">
+          <div class="fieldHead"><span class="lbl">الوصف</span><span class="count" id="arDescCount"></span></div>
+          <p class="value" id="arDesc" dir="auto"></p>
+        </div>
+      </article>
+
+      <article class="card" id="cardEn" dir="ltr">
+        <header class="cardHead"><h2>English</h2><button class="ghost small copyAll" data-lang="en" type="button">Copy</button></header>
+        <div class="field">
+          <div class="fieldHead"><span class="lbl">Title</span><span class="count" id="enTitleCount"></span></div>
+          <p class="value" id="enTitle" dir="auto"></p>
+        </div>
+        <div class="field">
+          <div class="fieldHead"><span class="lbl">Description</span><span class="count" id="enDescCount"></span></div>
+          <p class="value" id="enDesc" dir="auto"></p>
+        </div>
+      </article>
+      <div id="keywords" class="chips"></div>
+    </section>
+
+    <footer class="foot" id="foot">الصفحة تُقرأ في متصفحك؛ ما يخرج فقط هو عنوانها ونصها المختصر إلى Gemini.</footer>
+  </div>
+  <script src="demo-shim.js"></script>
+  <script src="gemini.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
